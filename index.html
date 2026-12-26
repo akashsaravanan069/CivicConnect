@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CivicConnect — Citizen Services</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 40px; background: #f5f7fa; }
+  h1 { color: #1a3a5c; }
+  .card { background: #fff; padding: 20px; border-radius: 8px; max-width: 640px; }
+  label { display: block; margin-top: 12px; font-weight: bold; }
+  input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; }
+  button { margin-top: 16px; padding: 10px 18px; background: #1a3a5c; color: #fff;
+           border: none; border-radius: 4px; cursor: pointer; }
+  pre { background: #eef2f7; padding: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>CivicConnect</h1>
+<p>Register a public-service complaint and track its status.</p>
+<div class="card">
+  <label>Category</label>
+  <select id="category">
+    <option>Road</option><option>Water Supply</option>
+    <option>Street Light</option><option>Waste Management</option>
+    <option>Drainage</option><option>Other</option>
+  </select>
+  <label>Title</label>
+  <input id="title" placeholder="e.g. Street light not working">
+  <label>Location</label>
+  <input id="location" placeholder="Street / area">
+  <label>Description</label>
+  <textarea id="description" rows="4"></textarea>
+  <button onclick="loadComplaints()">View Open Complaints</button>
+  <pre id="output"></pre>
+</div>
+<script>
+async function loadComplaints() {
+  const out = document.getElementById('output');
+  out.textContent = 'Loading...';
+  try {
+    const res = await fetch('http://localhost:8080/api/complaints?status=OPEN');
+    out.textContent = await res.text();
+  } catch (e) {
+    out.textContent = 'Could not reach the CivicConnect API. Is the Java server running?';
+  }
+}
+</script>
+</body>
+</html>
